@@ -91,9 +91,10 @@ jobs:
           }
           id=$(find_id)
           if [ -z "$id" ]; then
-            gh release create "$TAG" --repo "$GITHUB_REPOSITORY" --draft \
-              --title "ReelGrab $TAG" --notes "$NOTES" --target "$GITHUB_SHA"
-            id=$(find_id)
+            # Use the id GitHub returns: a new draft can take a moment to appear in the list.
+            id=$(gh api -X POST "repos/$GITHUB_REPOSITORY/releases" \
+              -f tag_name="$TAG" -f target_commitish="$GITHUB_SHA" \
+              -f name="ReelGrab $TAG" -f body="$NOTES" -F draft=true --jq .id)
           fi
           [ -n "$id" ] || { echo "::error::Could not create the release"; exit 1; }
           echo "id=$id" >> "$GITHUB_OUTPUT"
