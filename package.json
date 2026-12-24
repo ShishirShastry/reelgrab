@@ -4,6 +4,7 @@
   "private": true,
   "description": "ReelGrab: save videos and audio from YouTube, Instagram, TikTok, X and 1,800+ other sites.",
   "scripts": {
+    "tauri": "tauri",
     "icons": "tauri icon assets/icon-1024.png",
     "dev": "tauri dev",
     "build": "tauri build"
