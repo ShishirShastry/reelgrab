@@ -1,0 +1,207 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="dark">
+  <title>ReelGrab</title>
+  <link rel="icon" href="./logo.svg">
+  <link rel="stylesheet" href="./styles.css">
+  <script src="./app.js" defer></script>
+</head>
+<body>
+  <div class="app" id="app" data-view="loading">
+
+    <!-- ===== Top bar ===== -->
+    <header class="topbar">
+      <div class="brand">
+        <span class="logo" id="logo">
+          <img src="./logo.svg" alt="" width="28" height="28" id="logo-img">
+          <svg class="logo-fallback" viewBox="0 0 28 28" aria-hidden="true">
+            <defs><linearGradient id="lg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#FF3D6E"/><stop offset="1" stop-color="#FF8A3D"/></linearGradient></defs>
+            <rect width="28" height="28" rx="8" fill="url(#lg)"/>
+            <path d="M14 7.5v9m0 0l-3.6-3.6M14 16.5l3.6-3.6M8.5 20h11" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+        </span>
+        <span class="brand-name">ReelGrab</span>
+      </div>
+      <div class="topbar-actions">
+        <button class="icon-btn" id="open-settings" type="button" aria-label="Settings" title="Settings" hidden>
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 15.5a3.5 3.5 0 1 0 0-7 3.5 3.5 0 0 0 0 7z"/><path d="M19.4 15a1.7 1.7 0 0 0 .34 1.87l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.7 1.7 0 0 0-1.87-.34 1.7 1.7 0 0 0-1.03 1.56V21a2 2 0 1 1-4 0v-.09a1.7 1.7 0 0 0-1.11-1.56 1.7 1.7 0 0 0-1.87.34l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06A1.7 1.7 0 0 0 4.6 15a1.7 1.7 0 0 0-1.56-1.03H3a2 2 0 1 1 0-4h.09A1.7 1.7 0 0 0 4.6 8.9a1.7 1.7 0 0 0-.34-1.87l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06A1.7 1.7 0 0 0 8.96 4.6H9a1.7 1.7 0 0 0 1.03-1.56V3a2 2 0 1 1 4 0v.09a1.7 1.7 0 0 0 1.03 1.56 1.7 1.7 0 0 0 1.87-.34l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.7 1.7 0 0 0-.34 1.87V9c.26.6.86 1 1.51 1H21a2 2 0 1 1 0 4h-.09c-.65 0-1.25.4-1.51 1z"/></svg>
+        </button>
+      </div>
+    </header>
+
+    <main class="stage" id="stage">
+
+      <!-- ===== Loading ===== -->
+      <section class="view view-loading" id="view-loading" aria-label="Loading">
+        <span class="spinner spinner-lg" aria-hidden="true"></span>
+      </section>
+
+      <!-- ===== First-run setup ===== -->
+      <section class="view view-setup" id="view-setup" hidden aria-labelledby="setup-title">
+        <div class="setup-card card">
+          <div class="setup-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24"><path d="M12 3v12m0 0l-4.5-4.5M12 15l4.5-4.5"/><path d="M4 17v1.5A2.5 2.5 0 0 0 6.5 21h11a2.5 2.5 0 0 0 2.5-2.5V17"/></svg>
+          </div>
+          <h1 class="setup-title" id="setup-title">Setting up ReelGrab</h1>
+          <p class="setup-lede">One-time download of the download engine (about 150&nbsp;MB). After this, ReelGrab works on its own and you can keep it current from Settings.</p>
+
+          <ol class="stages" id="stages">
+            <li class="stage-row" data-stage="yt-dlp">
+              <span class="stage-dot" aria-hidden="true"></span>
+              <div class="stage-text"><span class="stage-name">Download engine</span><span class="stage-sub">yt-dlp</span></div>
+              <span class="stage-status" data-role="status">Waiting</span>
+              <span class="bar bar-sm" aria-hidden="true"><span class="bar-fill"></span></span>
+            </li>
+            <li class="stage-row" data-stage="ffmpeg">
+              <span class="stage-dot" aria-hidden="true"></span>
+              <div class="stage-text"><span class="stage-name">Video &amp; audio converter</span><span class="stage-sub">ffmpeg</span></div>
+              <span class="stage-status" data-role="status">Waiting</span>
+              <span class="bar bar-sm" aria-hidden="true"><span class="bar-fill"></span></span>
+            </li>
+            <li class="stage-row" data-stage="ffprobe">
+              <span class="stage-dot" aria-hidden="true"></span>
+              <div class="stage-text"><span class="stage-name">Media inspector</span><span class="stage-sub">ffprobe</span></div>
+              <span class="stage-status" data-role="status">Waiting</span>
+              <span class="bar bar-sm" aria-hidden="true"><span class="bar-fill"></span></span>
+            </li>
+            <li class="stage-row" data-stage="deno">
+              <span class="stage-dot" aria-hidden="true"></span>
+              <div class="stage-text"><span class="stage-name">JavaScript helper (for YouTube)</span><span class="stage-sub">deno</span></div>
+              <span class="stage-status" data-role="status">Waiting</span>
+              <span class="bar bar-sm" aria-hidden="true"><span class="bar-fill"></span></span>
+            </li>
+          </ol>
+
+          <div class="setup-error" id="setup-error" role="alert" hidden>
+            <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7.5v5.5M12 16.5v.01"/></svg>
+            <div><strong>Setup didn't finish.</strong> <span id="setup-error-msg"></span></div>
+          </div>
+
+          <div class="setup-actions">
+            <button class="btn btn-primary btn-lg" id="setup-btn" type="button">
+              <span class="btn-label">Set up</span>
+            </button>
+          </div>
+          <p class="setup-note">Downloads the official yt-dlp, ffmpeg and Deno builds into ReelGrab's own folder. Nothing else on your computer is changed.</p>
+        </div>
+      </section>
+
+      <!-- ===== Main ===== -->
+      <section class="view view-main" id="view-main" hidden>
+        <div class="container">
+          <section class="hero" aria-labelledby="hero-title">
+            <h1 class="hero-title" id="hero-title">Grab any video. <span class="grad-text">Keep it forever.</span></h1>
+            <form class="paste" id="grab-form" autocomplete="off" novalidate>
+              <svg class="paste-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M10 13.5a4 4 0 0 0 5.66 0l3-3a4 4 0 0 0-5.66-5.66l-1 1"/><path d="M14 10.5a4 4 0 0 0-5.66 0l-3 3a4 4 0 0 0 5.66 5.66l1-1"/></svg>
+              <input class="paste-input" id="url" type="text" inputmode="url" spellcheck="false" autocapitalize="off"
+                     placeholder="Paste a link from YouTube, Instagram, TikTok…" aria-label="Video link" aria-describedby="paste-hint">
+              <button class="icon-btn icon-btn-sm paste-clear" id="clear-url" type="button" aria-label="Clear link" hidden>
+                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 7l10 10M17 7L7 17"/></svg>
+              </button>
+              <button class="btn btn-primary paste-btn" id="grab-btn" type="submit">
+                <span class="btn-label">Grab</span>
+              </button>
+            </form>
+            <p class="hint" id="paste-hint">Press Enter to grab. You can also drop a link anywhere on this window.</p>
+          </section>
+
+          <section class="preview-slot" id="preview-slot" aria-live="polite"></section>
+
+          <section class="downloads" aria-labelledby="dl-title">
+            <div class="section-head">
+              <h2 id="dl-title">Downloads <span class="count" id="dl-count"></span></h2>
+              <button class="btn-text" id="clear-finished" type="button" hidden>Clear finished</button>
+            </div>
+            <ul class="dl-list" id="dl-list"></ul>
+            <div class="empty" id="dl-empty">
+              <div class="empty-art" aria-hidden="true">
+                <svg viewBox="0 0 48 48"><rect x="6" y="10" width="36" height="26" rx="6"/><path d="M21 18.5v9l7.5-4.5z"/><path d="M14 41h20"/></svg>
+              </div>
+              <p class="empty-title">No downloads yet</p>
+              <p class="empty-sub">Paste a link above and your saved videos and audio will show up here.</p>
+            </div>
+          </section>
+        </div>
+      </section>
+    </main>
+
+    <!-- ===== Settings drawer ===== -->
+    <div class="scrim" id="scrim" hidden></div>
+    <aside class="drawer" id="settings" role="dialog" aria-modal="true" aria-labelledby="settings-title" hidden>
+      <div class="drawer-head">
+        <h2 id="settings-title">Settings</h2>
+        <button class="icon-btn" id="close-settings" type="button" aria-label="Close settings">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 7l10 10M17 7L7 17"/></svg>
+        </button>
+      </div>
+
+      <div class="drawer-body">
+        <section class="field">
+          <h3 class="field-label">Save folder</h3>
+          <div class="folder">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3.5 7.5A2 2 0 0 1 5.5 5.5h4l2 2h7a2 2 0 0 1 2 2v7a2 2 0 0 1-2 2h-13a2 2 0 0 1-2-2z"/></svg>
+            <span class="folder-path" id="set-dir" title="">—</span>
+          </div>
+          <div class="field-row">
+            <button class="btn btn-ghost btn-sm" id="set-dir-change" type="button">Change…</button>
+            <button class="btn-text" id="set-dir-reset" type="button">Use default</button>
+          </div>
+        </section>
+
+        <section class="field">
+          <h3 class="field-label" id="set-kind-label">Default format</h3>
+          <div class="seg" role="radiogroup" aria-labelledby="set-kind-label">
+            <label><input type="radio" name="set-kind" value="video"><span>Video</span></label>
+            <label><input type="radio" name="set-kind" value="audio"><span>Audio</span></label>
+          </div>
+        </section>
+
+        <div class="field-grid">
+          <section class="field">
+            <label class="field-label" for="set-quality">Default quality</label>
+            <span class="select"><select id="set-quality"></select></span>
+          </section>
+          <section class="field">
+            <label class="field-label" for="set-audio">Audio format</label>
+            <span class="select"><select id="set-audio"><option value="mp3">MP3</option><option value="m4a">M4A</option></select></span>
+          </section>
+        </div>
+
+        <section class="field">
+          <label class="field-label" for="set-cookies">Use sign-in from browser</label>
+          <span class="select"><select id="set-cookies"></select></span>
+          <p class="field-help">For sites like Instagram that need you logged in. ReelGrab reads that browser's sign-in locally; your cookies stay on this computer.</p>
+        </section>
+
+        <section class="field engine">
+          <h3 class="field-label">Engine</h3>
+          <dl class="engine-grid">
+            <dt>yt-dlp</dt><dd id="eng-ytdlp">—</dd>
+            <dt>ffmpeg</dt><dd id="eng-ffmpeg">—</dd>
+          </dl>
+          <div class="field-row">
+            <button class="btn btn-ghost btn-sm" id="eng-update" type="button"><span class="btn-label">Update engine</span></button>
+          </div>
+          <p class="engine-msg" id="eng-msg" role="status" hidden></p>
+          <p class="field-help">Sites change often. If a link stops working, updating usually fixes it.</p>
+        </section>
+      </div>
+
+      <footer class="drawer-foot">Only download videos you own or have permission to save.</footer>
+    </aside>
+
+    <!-- ===== Drag & drop overlay ===== -->
+    <div class="drop" id="drop" hidden aria-hidden="true">
+      <div class="drop-inner">
+        <svg viewBox="0 0 24 24"><path d="M10 13.5a4 4 0 0 0 5.66 0l3-3a4 4 0 0 0-5.66-5.66l-1 1"/><path d="M14 10.5a4 4 0 0 0-5.66 0l-3 3a4 4 0 0 0 5.66 5.66l1-1"/></svg>
+        <p>Drop the link to grab it</p>
+      </div>
+    </div>
+
+    <div class="toasts" id="toasts" role="status" aria-live="polite"></div>
+  </div>
+</body>
+</html>

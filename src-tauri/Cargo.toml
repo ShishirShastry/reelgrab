@@ -1,0 +1,41 @@
+[package]
+name = "reelgrab"
+version = "1.0.0"
+description = "Save videos and audio from YouTube, Instagram, TikTok and 1,800+ sites"
+authors = ["Shishir Shastry"]
+license = "MIT"
+repository = "https://github.com/ShishirShastry/reelgrab"
+edition = "2021"
+rust-version = "1.77"
+
+[lib]
+name = "reelgrab_lib"
+crate-type = ["staticlib", "cdylib", "rlib"]
+
+[build-dependencies]
+tauri-build = { version = "2", features = [] }
+
+[dependencies]
+tauri = { version = "2", features = [] }
+tauri-plugin-dialog = "2"
+tauri-plugin-opener = "2"
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+tokio = { version = "1", features = ["process", "io-util", "macros", "sync", "time", "rt"] }
+reqwest = { version = "0.12", default-features = false, features = ["rustls-tls", "stream"] }
+futures-util = "0.3"
+zip = { version = "2", default-features = false, features = ["deflate"] }
+
+[target.'cfg(target_os = "linux")'.dependencies]
+xz2 = { version = "0.1", features = ["static"] }
+tar = "0.4"
+
+[target.'cfg(unix)'.dependencies]
+libc = "0.2"
+
+[profile.release]
+codegen-units = 1
+lto = true
+opt-level = "s"
+panic = "abort"
+strip = true

@@ -1,0 +1,43 @@
+{
+  "$schema": "https://schema.tauri.app/config/2",
+  "productName": "ReelGrab",
+  "version": "1.0.0",
+  "identifier": "io.github.shishirshastry.reelgrab",
+  "build": {
+    "frontendDist": "../ui"
+  },
+  "app": {
+    "withGlobalTauri": true,
+    "windows": [
+      {
+        "title": "ReelGrab",
+        "width": 960,
+        "height": 680,
+        "minWidth": 720,
+        "minHeight": 560,
+        "center": true,
+        "dragDropEnabled": false
+      }
+    ],
+    "security": {
+      "csp": "default-src 'self'; img-src 'self' https: data: blob:; style-src 'self' 'unsafe-inline'; script-src 'self'; connect-src ipc: http://ipc.localhost"
+    }
+  },
+  "bundle": {
+    "active": true,
+    "targets": "all",
+    "category": "Video",
+    "shortDescription": "Save videos from YouTube, Instagram, TikTok and 1,800+ sites",
+    "longDescription": "ReelGrab saves videos and audio from YouTube, Instagram, TikTok, X, Facebook, Vimeo, Reddit and 1,800+ other sites. Paste a link, pick a quality, done.",
+    "copyright": "© 2026 Shishir Shastry. MIT licence.",
+    "icon": [
+      "icons/32x32.png",
+      "icons/128x128.png",
+      "icons/128x128@2x.png",
+      "icons/icon.icns",
+      "icons/icon.ico"
+    ],
+    "macOS": { "minimumSystemVersion": "11.0" },
+    "linux": { "deb": { "section": "video" } }
+  }
+}
